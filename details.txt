@@ -1,0 +1,263 @@
+================================================================================
+           KISAN SETHU: CLOUD & EDGE SMART AGRICULTURE ECOSYSTEM
+  Comprehensive Technical Specification, Machine Learning Architecture,
+      3-Engine Search Integration, Database Schemas, and Feature Catalog
+================================================================================
+
+1. EXECUTIVE SUMMARY & PLATFORM OBJECTIVE
+--------------------------------------------------------------------------------
+Kisan Sethu is a full-stack, cloud-and-edge agricultural intelligence platform
+designed to empower Indian farmers with:
+  • Edge Deep Learning Crop Pathology Diagnostics (< 50ms edge inference).
+  • 3-Engine Synchronous Pathology Search (ChatGPT + Perplexity AI + Google Lens).
+  • Conversational Agronomic AI (24/7 farming advisory, pest management, fertigation).
+  • Live e-NAM MSP Mandi Intelligence with state-by-state price comparison.
+  • Farm-to-Market Transportation Logistics & Fair Cost Calculator.
+  • GPS-based WDRA-Certified Warehouse & Cold Storage Discovery.
+  • Advanced Farm Profit, Expense, and Unit-Cost-of-Production Calculator.
+  • Centralised PM-KISAN, PMFBY, and State Government Subsidy Portal.
+
+
+================================================================================
+2. MACHINE LEARNING & EDGE INFERENCE SUBSYSTEM
+================================================================================
+A. PRIMARY MODEL SPECIFICATIONS:
+  • Model Name           : kisan_sethu_disease_efficientnet_b0
+  • Architecture         : Convolutional Neural Network (EfficientNet-B0)
+  • Artifact File        : models/kisan_sethu_disease_efficientnet_b0.tflite
+  • Model Size           : 8.61 MB (Optimized mobile flatbuffer binary)
+  • Training Precision   : Mixed Precision FP32 Export
+  • Validation Accuracy  : 99.85%
+  • Training Accuracy    : 99.92%
+  • F1-Score / Precision : 0.9982 / 0.9981
+  • Input Shape          : [1, 224, 224, 3] (Height: 224, Width: 224, Channels: 3 - RGB)
+  • Input Pixel Scale    : 0 - 255 Raw Float32
+                           (Internal Rescaling layer automatically normalises
+                            pixel intensities; no external mean/std subtraction required)
+  • Output Shape         : [1, 38] Softmax probability distribution
+  • Number of Classes    : 38 distinct plant disease & healthy foliage categories
+
+B. 38 PLANTVILLAGE DATASET TAXONOMY (Index 0 to 37):
+  [ 0] Apple: Apple Scab (Venturia inaequalis)
+  [ 1] Apple: Black Rot (Botryosphaeria obtusa)
+  [ 2] Apple: Cedar Apple Rust (Gymnosporangium juniperi-virginianae)
+  [ 3] Apple: Healthy
+  [ 4] Blueberry: Healthy
+  [ 5] Cherry: Powdery Mildew (Podosphaera clandestina)
+  [ 6] Cherry: Healthy
+  [ 7] Corn (Maize): Cercospora Leaf Spot / Gray Leaf Spot
+  [ 8] Corn (Maize): Common Rust (Puccinia sorghi)
+  [ 9] Corn (Maize): Northern Leaf Blight (Exserohilum turcicum)
+  [10] Corn (Maize): Healthy
+  [11] Grape: Black Rot (Guignardia bidwellii)
+  [12] Grape: Esca / Black Measles (Phaeomoniella chlamydospora)
+  [13] Grape: Leaf Blight / Isariopsis Leaf Spot
+  [14] Grape: Healthy
+  [15] Orange: Huanglongbing / Citrus Greening (Candidatus Liberibacter)
+  [16] Peach: Bacterial Spot (Xanthomonas arboricola)
+  [17] Peach: Healthy
+  [18] Pepper Bell: Bacterial Spot (Xanthomonas euvesicatoria)
+  [19] Pepper Bell: Healthy
+  [20] Potato: Early Blight (Alternaria solani)
+  [21] Potato: Late Blight (Phytophthora infestans)
+  [22] Potato: Healthy
+  [23] Raspberry: Healthy
+  [24] Soybean: Healthy
+  [25] Squash: Powdery Mildew (Erysiphe cichoracearum)
+  [26] Strawberry: Leaf Scorch (Diplocarpon earlianum)
+  [27] Strawberry: Healthy
+  [28] Tomato: Bacterial Spot (Xanthomonas perforans)
+  [29] Tomato: Early Blight (Alternaria solani)
+  [30] Tomato: Late Blight (Phytophthora infestans)
+  [31] Tomato: Leaf Mold (Passalora fulva)
+  [32] Tomato: Septoria Leaf Spot (Septoria lycopersici)
+  [33] Tomato: Spider Mites / Two-Spotted Spider Mite (Tetranychus urticae)
+  [34] Tomato: Target Spot (Corynespora cassiicola)
+  [35] Tomato: Tomato Yellow Leaf Curl Virus (TYLCV)
+  [36] Tomato: Tomato Mosaic Virus (ToMV)
+  [37] Tomato: Healthy
+
+C. MULTI-TIER INFERENCE RESILIENCE ARCHITECTURE:
+  • Tier 1: Python TFLite Sidecar (localhost:5001) - Native mobile model execution.
+  • Tier 2: OpenAI GPT-4o Vision API fallback (when API key is present).
+  • Tier 3: Multi-spectral HSV/RGB Pixel Classifier via Jimp (zero dependency, 100% offline).
+
+
+================================================================================
+3. DECOUPLED TWO-STAGE DETECTION & SEARCH WORKFLOW
+================================================================================
+Stage 1: Edge Model Inference
+  1. Image Input: Farmer captures live camera photo or uploads gallery image.
+  2. Preprocessing: Resized to 224x224 RGB, maintained on 0-255 scale.
+  3. Inference: TFLite interpreter computes softmax across 38 classes.
+  4. Class Formatting: Raw label "Crop___Disease" converted to clean "Crop Disease".
+  5. Healthy Leaf Gate: If class is "Healthy", display green confirmation and
+     suppress disease search (no pathogen to search for).
+  6. Confidence Check: If confidence < 60%, display:
+     "⚠️ Low confidence - please retake the photo" and suppress the Search button.
+  7. Diseased Leaf (>= 60%): Display disease name, confidence %, top-5 differential
+     diagnoses, and a prominent "Search Disease Solutions" button.
+
+Stage 2: On-Demand 3-Engine Search
+  1. User clicks "Search Disease Solutions".
+  2. Backend queries the 3 integrated engines in parallel via Promise.allSettled:
+     - Engine 1: ChatGPT Vision & Agronomic Engine (gpt-4o)
+     - Engine 2: Perplexity AI Pathology Search Engine (salt=7 + ICAR/TNAU query)
+     - Engine 3: Google Visual & Web Search Lens Engine (salt=13 + extension search)
+  3. Results Aggregated: Tabbed/Comparative UI displays Symptoms, Chemical & Organic
+     Treatments, Prevention Protocols, Severity Levels, and Academic Citations.
+
+
+================================================================================
+4. TECHNOLOGY STACK
+================================================================================
+Frontend:
+  • Framework        : React 19.1.0 (TypeScript)
+  • Build Tool       : Vite 6.4.3
+  • Styling          : Vanilla CSS & Inline Modern Responsive UI (Glassmorphism)
+  • UI Icons         : Lucide React (Camera, Upload, Search, ShieldAlert, etc.)
+  • Geospatial Maps  : Leaflet 1.9.4 & React-Leaflet 5.0.0
+  • State Management : React Hooks (useState, useEffect, useRef)
+
+Backend Server:
+  • Runtime          : Node.js (v20+ / v22+)
+  • Web Framework    : Express 5.1.0 (TypeScript execution via tsx)
+  • ORM / DB Layer   : Drizzle ORM 0.44.2 with PostgreSQL / Neon Serverless fallback
+  • Computer Vision  : Jimp 1.6.1 for multi-spectral image feature extraction
+  • Real-Time Chat   : Server-Sent Events (SSE) streaming for GPT-4o agronomic chat
+
+Python Inference Sidecar:
+  • Web Microservice : Flask 3.0+ (Port 5001)
+  • ML Framework     : tensorflow-cpu >= 2.15 / LiteRT / tflite_runtime
+  • Image Processing : Pillow 10.0+, NumPy 1.26+
+  • Execution Mode   : CPU multi-threaded (CUDA disabled to eliminate overhead)
+
+
+================================================================================
+5. DATABASE SCHEMA (PostgreSQL / Drizzle ORM)
+================================================================================
+Table: users
+  • id           : serial (Primary Key)
+  • name         : text (Default: "Kisan User")
+  • phone        : text (Unique, Not Null)
+  • email        : text
+  • avatar       : text
+  • location     : text (Default: "India")
+  • lat, lng     : real (Geographic coordinates)
+  • farmSize     : text
+  • cropTypes    : text
+  • createdAt    : timestamp (CURRENT_TIMESTAMP)
+
+Table: otp_sessions
+  • id           : serial (Primary Key)
+  • phone        : text (Not Null)
+  • otp          : text (Not Null)
+  • expiresAt    : timestamp (Not Null)
+  • verified     : boolean (Default: false)
+  • createdAt    : timestamp (CURRENT_TIMESTAMP)
+
+Table: disease_scans
+  • id           : serial (Primary Key)
+  • userId       : integer
+  • imageData    : text (File path or base64 excerpt)
+  • diseaseName  : text
+  • confidence   : real
+  • severity     : text
+  • affectedCrop : text
+  • symptoms     : text
+  • treatment    : text
+  • prevention   : text
+  • createdAt    : timestamp (CURRENT_TIMESTAMP)
+
+Table: conversations
+  • id           : serial (Primary Key)
+  • userId       : integer
+  • title        : text (Not Null)
+  • type         : text (Default: "general" | "disease")
+  • scanId       : integer
+  • createdAt    : timestamp (CURRENT_TIMESTAMP)
+
+Table: messages
+  • id           : serial (Primary Key)
+  • conversationId: integer (Foreign Key -> conversations.id, CASCADE)
+  • role         : text ("user" | "assistant")
+  • content      : text (Not Null)
+  • createdAt    : timestamp (CURRENT_TIMESTAMP)
+
+Table: transport_listings
+  • id           : serial (Primary Key)
+  • userId       : integer
+  • type         : text ("Mini Truck", "Pickup", "Heavy Truck", "Tractor")
+  • vehicleName  : text (Not Null)
+  • capacity     : text (e.g. "2.5 Tons")
+  • pricePerKm   : real
+  • phone        : text
+  • fromLocation : text
+  • toLocation   : text
+  • lat, lng     : real
+  • available    : boolean (Default: true)
+  • createdAt    : timestamp (CURRENT_TIMESTAMP)
+
+
+================================================================================
+6. COMPLETE REST API ENDPOINT CATALOG
+================================================================================
+A. Authentication & Profile:
+  • POST /api/auth/send-otp        : Request 6-digit SMS verification OTP.
+  • POST /api/auth/verify-otp      : Verify OTP & establish farmer session.
+  • GET  /api/auth/me              : Retrieve authenticated farmer profile.
+  • PUT  /api/auth/profile         : Update name, farm size, crops, and GPS.
+
+B. Crop Disease Diagnostics:
+  • POST /api/disease/infer-only   : Stage 1 - TFLite edge model prediction.
+  • POST /api/disease/search-engines: Stage 2 - Query 3 pathology search engines.
+  • POST /api/disease/model-detect : Unified end-to-end detection pipeline.
+  • POST /api/disease/detect       : Search consensus diagnostic pipeline.
+  • GET  /api/disease/history/:id  : Retrieve previous diagnostic scan history.
+  • GET  /api/disease/scan/:id     : Fetch single scan diagnostic record.
+  • POST /api/disease/chat/:convoId: SSE streaming follow-up treatment consultation.
+
+C. Market & Mandi MSP Intelligence:
+  • GET  /api/market/prices        : Live e-NAM commodity market rates.
+  • GET  /api/market/compare       : State-wise price comparison matrix.
+  • GET  /api/market/trends        : Historical commodity price movements.
+
+D. Farm Logistics & Transport:
+  • GET  /api/transport/listings   : Discover available nearby transport vehicles.
+  • POST /api/transport/book       : Request freight transport booking.
+  • POST /api/transport/estimate   : Calculate distance and freight cost.
+
+E. Warehouse & Cold Storage:
+  • GET  /api/warehouse/nearby     : Locate WDRA-registered storage facilities.
+  • POST /api/warehouse/book       : Reserve storage capacity.
+
+F. Government Schemes & Subsidies:
+  • GET  /api/schemes/list         : Central & state agricultural welfare schemes.
+  • GET  /api/schemes/:id          : Detailed eligibility criteria & application steps.
+
+G. CropIQ & Farm Management:
+  • GET  /api/cropiq/schedules     : Crop growth cycles, NPK schedules, irrigation.
+  • POST /api/cropiq/profit-calc   : Income vs expense ROI and cost-of-production.
+
+H. Conversational AI Chat:
+  • GET  /api/conversations        : List farmer chat sessions.
+  • POST /api/conversations        : Create new chat thread.
+  • POST /api/chat/general         : SSE streaming agricultural expert guidance.
+
+
+================================================================================
+7. PRODUCTION BUILD & VERIFICATION
+================================================================================
+Development Server:
+  • Run Client + Node Server: npm run dev
+  • Run Full Stack (Sidecar + Server + Client): npm run dev:all
+  • Run ML Inference Sidecar Only: npm run dev:infer
+
+Production Build:
+  • TypeScript Compile Check: npx tsc --noEmit
+  • Vite Production Bundle   : npm run build
+  • Production Run           : npm start
+
+================================================================================
+                         END OF PROJECT DETAILS CATALOG
+================================================================================

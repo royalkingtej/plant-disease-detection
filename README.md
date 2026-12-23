@@ -1,1 +1,1 @@
-# plant-disease-detection
+# kisan

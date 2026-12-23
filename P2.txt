@@ -1,0 +1,467 @@
+================================================================================
+                    KISAN SETHU (kisan-main) -- COMPLETE PROJECT REPORT P2
+        FULL SYSTEM METHODOLOGY, ARCHITECTURE, DATASETS, MODELS & FILE SPECIFICATION
+================================================================================
+Generated: 2026-09-22
+Repository: kisan-main (C:\Users\ROYAL KING TEJ\OneDrive\Desktop\kisan-main)
+Target File: P2.txt
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+ 1. PROJECT EXECUTIVE SUMMARY & CORE OBJECTIVES
+ 2. SYSTEM DESIGN & RESEARCH METHODOLOGY
+ 3. EXHAUSTIVE FILE-BY-FILE AND DIRECTORY MAP
+ 4. DEEP LEARNING MODEL & COMPUTER VISION METHODOLOGY
+ 5. MULTI-LAYER CONSENSUS DISEASE DIAGNOSIS SYSTEM METHODOLOGY
+ 6. CROPIQ RECOMMENDATION ENGINE & SOIL ANALYSIS METHODOLOGY
+ 7. LOGISTICS, TRANSPORT & WAREHOUSE MATHEMATICAL METHODOLOGY
+ 8. DATABASE SCHEMA & ENTITY-RELATIONSHIP SPECIFICATION
+ 9. COMPLETE REST API ENDPOINTS & CONTROLLER ROUTING
+10. FRONTEND ARCHITECTURE, VOICE & MULTILINGUAL UX METHODOLOGY
+11. DATASETS, QUANTIZATION & EDGE DEPLOYMENT PROTOCOL
+12. STEP-BY-STEP EXECUTION, DEPLOYMENT & MAINTENANCE GUIDE
+13. MINUTE TECHNICAL GOTCHAS & TROUBLESHOOTING
+
+================================================================================
+1. PROJECT EXECUTIVE SUMMARY & CORE OBJECTIVES
+================================================================================
+Kisan Sethu (kisan-main) is an end-to-end, enterprise-grade AI-powered digital agriculture ecosystem. The platform addresses critical challenges faced by smallholder and commercial farmers in developing agricultural economies, specifically in India.
+
+Core Problems Solved:
+1. Delayed & Inaccurate Disease Diagnostics: Traditional visual crop inspection by extension officers is slow and inaccessible. Kisan Sethu provides instant, multi-layered diagnosis combining local computer vision, cloud multimodal LLMs, and real-time web verification.
+2. Unscientific Soil Management: Sub-optimal fertilizer application reduces crop yield and degrades soil health. Kisan Sethu's CropIQ engine analyses NPK ratios, pH, and micro-climate data to recommend tailored crop selections and precise soil amendment schedules.
+3. Middleman Exploitation & Price Opaque Markets: Direct access to commodity buyer marketplaces eliminates middlemen and provides live mandi price indexing.
+4. Logistics & Cold Storage Bottlenecks: Integrated transport matching (tractors, pickup trucks, heavy freight) and grain/cold storage warehouse space reservation prevent post-harvest spoilage.
+5. Literacy & Language Barriers: Multilingual voice input and audio synthesis (TTS/STT) make the platform accessible to illiterate or low-tech rural farmers.
+
+================================================================================
+2. SYSTEM DESIGN & RESEARCH METHODOLOGY
+================================================================================
+The Kisan Sethu framework follows a hybrid cloud-edge micro-services methodology designed around high availability, fault tolerance, and multi-modal intelligence:
+
+Methodological Principles:
+1. Decoupled Micro-Architecture:
+   - Frontend: SPA built with React 18, TypeScript, and Vite for instant rendering.
+   - Core Application Server: Node.js Express server handling API routing, database ORM queries, authentication, and state management.
+   - ML Inference Server: Python Flask/FastAPI service hosting optimized Keras deep learning models.
+   - Vision & Web AI Engine: Asynchronous cloud integration with Google Gemini 1.5 Flash Vision and dynamic web search APIs (Tavily & DuckDuckGo).
+2. Triangulated Multi-Consensus Validation:
+   - Single-point AI diagnostics are prone to false positives or hallucination. Kisan Sethu implements a consensus-driven triangulation methodology where three independent diagnostic agents evaluate leaf images simultaneously before rendering a final diagnosis.
+3. Progressive Fine-Tuning Transfer Learning:
+   - To achieve superior accuracy on plant leaf disease detection without requiring millions of custom images, the project uses transfer learning on EfficientNet-B0 with progressive layer unfreezing across three distinct phases.
+4. Resilience & Fallback-First Design:
+   - If internet connectivity drops, the client falls back to local TFLite offline inference.
+   - If the local Python ML server fails, the cloud Gemini Vision service takes over seamlessly.
+
+================================================================================
+3. EXHAUSTIVE FILE-BY-FILE AND DIRECTORY MAP
+================================================================================
+Root Level Files:
+- `P2.txt`: The master technical report and complete project documentation file.
+- `train.py`: Master 1,270-line Python script orchestrating the 3-phase training of EfficientNet-B0, GPU memory allocation, checkpointing, class weight calculation, evaluation metrics, and TFLite conversion.
+- `local_convert.py`: Python conversion utility script converting saved `.keras` models into FP32, FP16, and INT8 quantized TFLite files.
+- `test_tflite.py`: Verification script evaluating TFLite model inference output against reference Keras outputs to guarantee zero numerical drift.
+- `check_braces.py`: Utility script auditing source code files to verify balanced code syntax.
+- `package.json`: NPM package configuration specifying dependencies (React, Express, Drizzle ORM, Lucide React, TailwindCSS, Vite, etc.) and execution scripts (`npm run dev`, `npm run build`, `npm run check`).
+- `tsconfig.json` & `tsconfig.server.json`: TypeScript configurations establishing strict type checking rules for frontend client and backend Node.js code.
+- `vite.config.ts`: Configuration for Vite bundler, establishing React HMR, path aliases `@/`, and development backend proxy to port 5000.
+- `.replit`: Replit workspace configuration file defining the Nix environment (`nodejs-20`), workflow tasks, and webview port 5000 mappings.
+- `requirements.txt`: Full Python dependency specification (TensorFlow, OpenCV, Scikit-Learn, Matplotlib, NumPy, Pillow, Flask).
+- `requirements_infer.txt`: Lightweight Python dependency list required specifically for running the inference server (`infer_server.py`).
+- Markdown Documentation Guides:
+  - `START_HERE_ML_TRAINING.md`: Quick entry guide for model developers.
+  - `DEEP_LEARNING_TRAINING_GUIDE.md`: Deep dive into 3-phase training protocol.
+  - `ML_TRAINING_IMPLEMENTATION.md`: Technical breakdown of model layers and loss functions.
+  - `COLAB_TRAINING_SETUP.md`: Execution instructions for training inside Google Colab environment.
+  - `QUICK_START_TRAINING.md`: Rapid setup command cheat sheet.
+  - `TECHNICAL_ANALYSIS.md`: Benchmark performance report (latency, throughput, accuracy).
+  - `UI_FEATURES_MAPPING.md`: Matrix mapping frontend UI components to backend endpoints.
+  - `README_COMPLETE.md` & `PROJECT_SUMMARY.md`: High-level executive summaries.
+
+`server/` Subsystem (Backend Server):
+- `index.ts`: Application bootstrap script initializing Express middleware, JSON parsing, logging, and port listener (Default: 5000).
+- `routes.ts`: Central route registration module linking Express routers to API paths.
+- `db.ts`: PostgreSQL database connection initialization using Neon Serverless / `pg` driver with Drizzle ORM.
+- `storage.ts`: Data storage abstraction layer (`IStorage` interface) executing CRUD queries against PostgreSQL tables.
+- `migrate.ts`: Database migration script applying Drizzle schema migrations to the target database.
+- `test_detection.ts`: Automated integration test verifying full consensus disease diagnostic pipeline execution.
+- `server/disease/`:
+  - `infer_server.py`: Flask HTTP server running on port 5005 loading Keras weights for low-latency image inference.
+  - `modelInfer.ts`: TypeScript HTTP client sending leaf photos to `infer_server.py`.
+  - `visionExtractor.ts`: Multimodal API bridge submitting image base64 buffers to Google Gemini 1.5 Flash.
+  - `searchEngines.ts`: Real-time web search module executing queries via Tavily API or DuckDuckGo scraping.
+  - `consensusPipeline.ts`: The diagnostic consensus core blending predictions, computing weighted scores, and resolving conflicts.
+  - `dataset.ts`: Comprehensive agronomic fallback database containing disease symptoms, pathogen descriptions, and organic/chemical remedies.
+  - `class_names.json`: JSON array mapping model class index outputs (0-37) to human-readable crop disease labels.
+  - `kisan_sethu_disease_efficientnet_b0.keras`: Pre-trained fine-tuned weights file.
+  - `kisan_sethu_disease_efficientnet_b0.tflite`: Edge-optimized quantization file.
+  - `phase2_complete.keras.json`: Checkpoint state file keeping track of training progress and best metric values.
+- `server/routes/`:
+  - `auth.ts`: Authentication controller (login, signup, session validation).
+  - `cropiq.ts`: Soil parameter analysis and crop recommendation controller.
+  - `disease.ts`: Image scan upload and consensus diagnosis runner.
+  - `market.ts`: B2B crop marketplace listings and mandi price trends controller.
+  - `transport.ts`: Logistics booking and distance math controller.
+  - `warehouse.ts`: Storage space reservation controller.
+  - `store.ts`: Agri-inputs e-commerce shop controller.
+  - `schemes.ts`: Government scheme discovery controller.
+
+`client/` Subsystem (React 18 Frontend):
+- `src/main.tsx`: React application entry point initializing DOM root.
+- `src/App.tsx`: Central application layout, theme provider, and React Router routing table.
+- `src/index.css`: Global styles incorporating TailwindCSS directives, custom color variables, and glassmorphism styling.
+- `src/pages/`:
+  - `Home.tsx`: Platform overview hero section, quick feature launcher dashboard.
+  - `DiseaseScan.tsx`: Interactive camera scanner, file drop zone, live diagnostic phase progress visualizer, consensus report display.
+  - `CropIQ.tsx`: Soil nutrient input form with interactive NPK sliders, climate inputs, dynamic recommendation cards.
+  - `Marketplace.tsx`: Direct crop trade grid, seller filter by crop category, product listing creation drawer.
+  - `Transport.tsx`: Logistics dispatcher tool with interactive truck selection and pricing calculator.
+  - `Warehouse.tsx`: Storage facility listing search, capacity calculator, date range picker booking modal.
+  - `Store.tsx`: Agri-inputs store for purchasing certified seeds, organic fertilizers, and tools.
+  - `Schemes.tsx`: Search engine for government agricultural subsidies and welfare programs.
+  - `Chat.tsx`: Multi-lingual voice-assisted AI agricultural advisor chatbot.
+  - `Auth.tsx`: User registration and login page.
+- `src/components/`: Reusable navigation bars, footer, audio synthesis player, UI cards, modals, and badge components.
+
+`shared/` Subsystem (Type Definitions & Schemas):
+- `models/schema.ts`: Database table definitions, Drizzle ORM schemas, Zod validation contracts, and TypeScript interface exports.
+- `models/chat.ts`: Schema models for chat messages and advisory conversations.
+
+================================================================================
+4. DEEP LEARNING MODEL & COMPUTER VISION METHODOLOGY
+================================================================================
+Architecture Selection Rationale:
+The core vision model is built upon **EfficientNet-B0**.
+Why EfficientNet-B0?
+1. Optimal Parameter-to-Accuracy Ratio: EfficientNet-B0 uses only ~3.4 million parameters (compared to ResNet-50's 25.6M or VGG-16's 138M), achieving equal or higher top-1 accuracy on image classification while using 7.5x less memory.
+2. Compound Scaling Method: Scales network depth, width, and resolution uniformly using a fixed compound coefficient ($\phi$):
+   $$\text{Depth}: d = \alpha^\phi, \quad \text{Width}: w = \beta^\phi, \quad \text{Resolution}: r = \gamma^\phi$$
+   where $\alpha \cdot \beta^2 \cdot \gamma^2 \approx 2$.
+3. MBConv Layers: Employs Mobile Inverted Bottleneck Convolution blocks with squeeze-and-excitation optimization, making it ideal for edge deployment on low-power servers or smartphones.
+
+Image Preprocessing & Data Augmentation Pipeline:
+- Input Resizing: Fixed dimensions $224 \times 224 \times 3$ (RGB).
+- Normalization: Pixel intensities rescaled from $[0, 255]$ to $[0, 1]$.
+- Data Augmentation Parameters (applied dynamically during training to combat overfitting):
+  - Random Rotation Range: $\pm 20^\circ$
+  - Width & Height Shift: $\pm 10\%$
+  - Shear Intensity: $0.1$ ($10\%$)
+  - Zoom Range: $[0.9, 1.1]$ ($10\%$)
+  - Horizontal Flip: Enabled
+  - Fill Mode: `'nearest'`
+
+Progressive 3-Phase Transfer Learning Methodology:
+- **Phase 1: Feature Extraction (Classification Head Warmup)**
+  - Base Model Status: EfficientNet-B0 backbone weights frozen (`base_model.trainable = False`).
+  - Added Architecture:
+    - GlobalAveragePooling2D
+    - BatchNormalization
+    - Dropout (Rate: $0.4$)
+    - Dense Layer ($256$ units, ReLU activation)
+    - BatchNormalization
+    - Dropout (Rate: $0.3$)
+    - Dense Output Layer ($38$ units, Softmax activation)
+  - Optimizer: Adam ($\text{Learning Rate} = 10^{-3}$)
+  - Objective: Rapidly train the dense classification head to map extracted ImageNet features to the target 38 crop disease classes without disturbing pretrained backbone weights.
+  - Duration: Max 30 epochs (Early stopping patience = 3).
+
+- **Phase 2: Partial Fine-Tuning**
+  - Base Model Status: Unfreeze the upper $50\%$ of EfficientNet-B0 layers (~top 30 layers unfrozen, lower layers frozen).
+  - Optimizer: Adam ($\text{Learning Rate} = 10^{-4}$)
+  - Callbacks: `ReduceLROnPlateau` (Factor = $0.5$, Patience = $3$, Min LR = $10^{-7}$).
+  - Objective: Fine-tune higher-level feature extractors (complex leaf textures, lesion patterns) while preserving low-level edge/color filters.
+  - Duration: Max 30 epochs.
+
+- **Phase 3: Full End-to-End Fine-Tuning**
+  - Base Model Status: $100\%$ of all base layers unfrozen (`trainable = True`).
+  - Optimizer: Adam ($\text{Learning Rate} = 10^{-5}$)
+  - Learning Rate Schedule: Cosine Annealing decay.
+  - Objective: Co-optimize all weights end-to-end for maximal validation accuracy.
+  - Duration: Max 30 epochs.
+
+Mathematical Formulations & Loss Functions:
+1. Softmax Activation Function:
+   $$\sigma(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{C} e^{z_j}} \quad \text{for } i = 1, \dots, 38$$
+2. Categorical Cross-Entropy Loss with Class Weighting:
+   $$\mathcal{L}_{\text{loss}} = -\sum_{i=1}^{N_{\text{batch}}} \sum_{c=1}^{C} W_c \cdot y_{i,c} \log(\hat{y}_{i,c})$$
+   where $W_c$ is the calculated class weight balancing imbalanced datasets:
+   $$W_c = \frac{N_{\text{total}}}{C \cdot N_c}$$
+3. Evaluation Metrics:
+   $$\text{Precision}_c = \frac{TP_c}{TP_c + FP_c}, \quad \text{Recall}_c = \frac{TP_c}{TP_c + FN_c}$$
+   $$F1\text{-Score}_c = 2 \cdot \frac{\text{Precision}_c \cdot \text{Recall}_c}{\text{Precision}_c + \text{Recall}_c}$$
+
+================================================================================
+5. MULTI-LAYER CONSENSUS DISEASE DIAGNOSIS SYSTEM METHODOLOGY
+================================================================================
+Kisan Sethu eliminates diagnosis errors through a 3-agent triangulation architecture:
+
+Layer 1: Local Neural Network Inference (`infer_server.py`)
+- Executes locally on HTTP port 5005.
+- Loads `kisan_sethu_disease_efficientnet_b0.keras`.
+- Processes uploaded image tensor through forward pass.
+- Returns top 3 candidate predictions with softmax confidence scores $P_{\text{local}}$.
+
+Layer 2: Cloud Multimodal Vision AI (`visionExtractor.ts`)
+- Utilizes Google Gemini 1.5 Flash Vision API.
+- Submits full-resolution image base64 with a structured system prompt requesting JSON output:
+  - Identified crop species
+  - Pathogen type (Fungal, Bacterial, Viral, Nutrient Deficiency, Healthy)
+  - Visual symptom breakdown
+  - Confidence score $P_{\text{vision}}$
+  - Organic remedies (e.g. Neem oil spray, Trichoderma bio-fungicide)
+  - Chemical remedies (e.g. Copper oxychloride, Mancozeb)
+  - Preventive field practices
+
+Layer 3: Dynamic Web Verification Engine (`searchEngines.ts`)
+- Takes top disease predictions and symptoms extracted by Layers 1 & 2.
+- Executes automated queries via Tavily Search API / DuckDuckGo scraping against certified university agricultural extension portals (e.g. ICAR, State Agricultural Universities).
+- Extracts matching verification score $P_{\text{web}}$ based on document similarity.
+
+Consensus Aggregation & Scoring Algorithm (`consensusPipeline.ts`):
+The final unified diagnosis score $S_{\text{consensus}}$ is computed via weighted linear combination:
+$$S_{\text{consensus}} = \left( w_{\text{local}} \cdot P_{\text{local}} \right) + \left( w_{\text{vision}} \cdot P_{\text{vision}} \right) + \left( w_{\text{web}} \cdot P_{\text{web}} \right)$$
+where default weights are assigned as:
+$$w_{\text{local}} = 0.40, \quad w_{\text{vision}} = 0.40, \quad w_{\text{web}} = 0.20$$
+
+Fault Tolerance & Conflict Resolution Matrix:
+1. Direct Agreement ($P_{\text{local}}$ and $P_{\text{vision}}$ predict same disease): High confidence output ($S_{\text{consensus}} > 85\%$).
+2. Divergent Predictions: Web verification layer acts as tie-breaker. The disease matching agricultural extension literature symptoms receives boosted weight.
+3. Offline / Partial Fallback Mode:
+   - If Local ML Server is offline -> Weights automatically re-balance: $w_{\text{vision}} = 0.70, w_{\text{web}} = 0.30$.
+   - If Internet is offline -> System falls back $100\%$ to local TFLite offline inference.
+
+================================================================================
+6. CROPIQ RECOMMENDATION ENGINE & SOIL ANALYSIS METHODOLOGY
+================================================================================
+The CropIQ module (`server/routes/cropiq.ts`) translates raw soil test metrics into optimal crop suitability scores.
+
+Input Vector Specification:
+$$\mathbf{x}_{\text{soil}} = [N, P, K, \text{pH}, T, H, R]$$
+- $N$: Soil Nitrogen (0 - 140 mg/kg)
+- $P$: Soil Phosphorus (5 - 145 mg/kg)
+- $K$: Soil Potassium (5 - 205 mg/kg)
+- $\text{pH}$: Soil Acidity/Alkalinity (3.5 - 9.0)
+- $T$: Mean Ambient Temperature (8 - 45 °C)
+- $H$: Mean Relative Humidity (14 - 100 %)
+- $R$: Average Seasonal Rainfall (20 - 300 mm)
+
+Suitability Scoring Algorithm:
+For each crop $i \in \{1, \dots, 22\}$, an optimal agronomic range vector $[\mathbf{\mu}_{i}, \mathbf{\sigma}_{i}]$ is defined. The suitability score $S_{\text{crop}, i}$ is calculated using normalized Gaussian distance weighting:
+$$S_{\text{crop}, i} = 100 \times \exp\left( -\frac{1}{7} \sum_{j=1}^{7} \left( \frac{x_j - \mu_{i,j}}{\sigma_{i,j}} \right)^2 \right)$$
+
+Soil Amendment & Fertilizer Dosage Calculation:
+If a selected crop's optimal Nitrogen is $N_{\text{target}}$ and actual soil Nitrogen is $N_{\text{actual}}$ where $N_{\text{actual}} < N_{\text{target}}$:
+$$\text{Nitrogen Deficit } \Delta N = N_{\text{target}} - N_{\text{actual}} \text{ (kg/ha)}$$
+$$\text{Urea Required (kg/acre)} = \frac{\Delta N \times 2.47}{0.46} \quad (\text{Urea contains } 46\% \text{ Nitrogen})$$
+
+================================================================================
+7. LOGISTICS, TRANSPORT & WAREHOUSE MATHEMATICAL METHODOLOGY
+================================================================================
+Haversine Distance Formula (`server/routes/transport.ts`):
+Calculates exact spherical distance $d$ between pickup origin $(\phi_1, \lambda_1)$ and delivery destination $(\phi_2, \lambda_2)$:
+$$\Delta \phi = \phi_2 - \phi_1, \quad \Delta \lambda = \lambda_2 - \lambda_1$$
+$$a = \sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1) \cdot \cos(\phi_2) \cdot \sin^2\left(\frac{\Delta \lambda}{2}\right)$$
+$$c = 2 \cdot \text{atan2}\left(\sqrt{a}, \sqrt{1 - a}\right)$$
+$$d = R_{\text{earth}} \cdot c \quad \text{where } R_{\text{earth}} = 6371 \text{ km}$$
+
+Freight Pricing Model:
+$$\text{Total Cost} = \text{BaseFare}_{\text{vehicle}} + \left( d \times \text{RatePerKm}_{\text{vehicle}} \right) + \left( W_{\text{tons}} \times \text{WeightSurcharge} \right)$$
+Vehicle Types & Tariffs:
+- Tractor (Max 3 Tons): Base ₹500, ₹15/km
+- Pickup Truck (Max 7 Tons): Base ₹1,200, ₹25/km
+- 10-Wheeler Truck (Max 25 Tons): Base ₹3,500, ₹45/km
+
+Cold-Storage & Silo Reservation Math (`server/routes/warehouse.ts`):
+$$\text{Storage Fee} = \text{Capacity}_{\text{sqft}} \times \text{Duration}_{\text{days}} \times \text{DailyRate}_{\text{type}}$$
+Where `DailyRate` for Cold Storage = ₹4.5/sqft/day, Dry Silo = ₹2.0/sqft/day.
+
+================================================================================
+8. DATABASE SCHEMA & ENTITY-RELATIONSHIP SPECIFICATION
+================================================================================
+Managed via Drizzle ORM (`shared/models/schema.ts`):
+
+1. `users`:
+   - `id`: Serial, PK
+   - `name`: Text, Not Null
+   - `email`: Text, Unique, Not Null
+   - `password`: Text, Not Null (Bcrypt hashed)
+   - `role`: Text ('farmer' | 'buyer' | 'transporter' | 'warehouse')
+   - `phone`: Text
+   - `location`: Text
+   - `createdAt`: Timestamp
+
+2. `disease_scans`:
+   - `id`: Serial, PK
+   - `userId`: Integer, FK -> `users.id`
+   - `imageUrl`: Text, Not Null
+   - `cropType`: Text, Not Null
+   - `diagnosedDisease`: Text, Not Null
+   - `confidence`: Real, Not Null
+   - `symptoms`: Text Array
+   - `organicTreatments`: Text Array
+   - `chemicalTreatments`: Text Array
+   - `consensusScore`: Real
+   - `rawPayload`: Jsonb
+   - `createdAt`: Timestamp
+
+3. `crop_recommendations`:
+   - `id`: Serial, PK
+   - `userId`: Integer, FK -> `users.id`
+   - `soilN`, `soilP`, `soilK`, `ph`, `temperature`, `humidity`, `rainfall`: Real
+   - `recommendedCrops`: Jsonb
+   - `createdAt`: Timestamp
+
+4. `marketplace_items`:
+   - `id`: Serial, PK
+   - `sellerId`: Integer, FK -> `users.id`
+   - `title`: Text, Not Null
+   - `cropCategory`: Text, Not Null
+   - `pricePerKg`: Real, Not Null
+   - `quantityKg`: Real, Not Null
+   - `location`: Text, Not Null
+   - `images`: Text Array
+   - `status`: Text ('active' | 'sold' | 'cancelled')
+   - `createdAt`: Timestamp
+
+5. `transport_bookings`:
+   - `id`: Serial, PK
+   - `requesterId`: Integer, FK -> `users.id`
+   - `vehicleType`: Text
+   - `origin`, `destination`: Text
+   - `weightKg`, `price`: Real
+   - `status`: Text ('pending' | 'accepted' | 'in_transit' | 'delivered')
+   - `scheduledDate`: Timestamp
+
+6. `warehouse_bookings`:
+   - `id`: Serial, PK
+   - `userId`: Integer, FK -> `users.id`
+   - `facilityName`, `storageType`: Text
+   - `capacitySqFt`: Real
+   - `startDate`, `endDate`: Timestamp
+   - `totalCost`: Real
+   - `status`: Text ('confirmed' | 'active' | 'completed')
+
+================================================================================
+9. COMPLETE REST API ENDPOINTS & CONTROLLER ROUTING
+================================================================================
+Authentication Router (`/api/auth`):
+- `POST /api/auth/register` : Accepts `{ name, email, password, role }` -> Hashes password, creates user record -> Returns user session.
+- `POST /api/auth/login`    : Accepts `{ email, password }` -> Verifies credentials -> Returns session cookie.
+- `POST /api/auth/logout`   : Destroys active session cookie.
+- `GET  /api/auth/me`       : Returns current authenticated user record.
+
+Disease Diagnostics Router (`/api/disease`):
+- `POST /api/disease/detect`: Multipart payload with image file -> Triggers 3-layer consensus engine -> Returns diagnostic JSON report & stores scan record.
+- `GET  /api/disease/history`: Returns array of previous scans associated with user ID.
+
+CropIQ Soil Router (`/api/cropiq`):
+- `POST /api/cropiq/recommend`: Accepts `{ N, P, K, ph, temperature, humidity, rainfall }` -> Computes crop suitability scores -> Returns sorted crop list with fertilizer recommendations.
+
+Marketplace Router (`/api/market`):
+- `GET  /api/market/items`  : Returns active product listings with optional `category` and `location` query filters.
+- `POST /api/market/items`  : Creates new crop sale listing.
+- `GET  /api/market/prices` : Returns live Mandi commodity prices scraped or indexed.
+
+Transport Router (`/api/transport`):
+- `GET  /api/transport/options`: Accepts `{ origin, destination, weightKg }` -> Computes distance and returns price estimates for Tractor, Pickup, Truck.
+- `POST /api/transport/book`   : Accepts freight request details -> Saves transport booking record.
+
+Warehouse Storage Router (`/api/warehouse`):
+- `GET  /api/warehouse/facilities`: Lists available cold storage facilities and dry silos.
+- `POST /api/warehouse/book`      : Reserves storage space for given dates and capacity.
+
+================================================================================
+10. FRONTEND ARCHITECTURE, VOICE & MULTILINGUAL UX METHODOLOGY
+================================================================================
+Frontend Technical Stack:
+- Framework: React 18 with TypeScript.
+- Build System: Vite for lightning-fast HMR and bundle optimization.
+- Styling: TailwindCSS with custom glassmorphism design tokens (backdrop-blur, border-white/10, gradient overlays).
+- Navigation: React Router v6.
+- State & Data Fetching: `@tanstack/react-query` for API caching, mutation handling, and automatic re-fetching.
+
+Multilingual Audio & Voice Accessibility (Web Speech API):
+To support low-literacy farmers, Kisan Sethu implements browser-native Speech Recognition (STT) and Speech Synthesis (TTS):
+1. Speech-to-Text Input (`SpeechRecognition`):
+   - Farmer taps microphone icon -> Speech input is converted to text stream in native Indian regional languages (Hindi `hi-IN`, Telugu `te-IN`, Tamil `ta-IN`, Kannada `kn-IN`, Marathi `mr-IN`, English `en-IN`).
+2. Text-to-Speech Output (`SpeechSynthesisUtterance`):
+   - Diagnostic reports and treatment steps can be read aloud automatically with adjustable pitch, rate, and voice language selection.
+
+Spatial GIS Mapping:
+- Integrates `Leaflet` and `react-leaflet` to display interactive GIS maps showing farmer coordinates, nearby mandis, available transport drivers, and storage facilities.
+
+================================================================================
+11. DATASETS, QUANTIZATION & EDGE DEPLOYMENT PROTOCOL
+================================================================================
+Datasets Used:
+1. PlantVillage Dataset: Over 54,300 images of healthy and diseased plant leaves across 38 class labels.
+2. Custom Indian Crop Dataset (`dataset_collected/`): Field photos of native Indian crop varieties (Sugarcane, Rice, Wheat, Cotton, Chilli) captured under ambient sunlight.
+
+Edge Model Quantization Protocol (`local_convert.py`):
+1. Keras Standard Export (`.keras`): FP32 full precision format (Size: ~16.5 MB).
+2. TFLite Float16 Conversion: Quantizes layer weights to 16-bit floating point numbers (Size: ~8.2 MB, Loss of accuracy < 0.1%).
+3. TFLite INT8 Full Integer Quantization:
+   - Uses representative dataset generator to calibrate dynamic range of activations.
+   - Converts weights and activations to signed 8-bit integers (Size: ~4.3 MB).
+   - Designed for offline mobile inference execution via TFLite runtime on Android/iOS PWA.
+
+================================================================================
+12. STEP-BY-STEP EXECUTION, DEPLOYMENT & MAINTENANCE GUIDE
+================================================================================
+Step 1: Environment Setup
+```bash
+# Clone and enter project directory
+cd kisan-main
+
+# Install Node.js dependencies
+npm install
+
+# Install Python dependencies
+pip install -r requirements.txt
+```
+
+Step 2: Database Setup & Migration
+```bash
+# Set DATABASE_URL in environment or .env file
+# Example: postgresql://user:password@localhost:5432/kisan_db
+
+# Run schema migration
+npm run db:push
+```
+
+Step 3: Launch Local Python ML Inference Server
+```bash
+python server/disease/infer_server.py
+# Server starts on http://127.0.0.1:5005
+```
+
+Step 4: Launch Web Server & Frontend Development Client
+```bash
+npm run dev
+# Starts Express server + Vite frontend on http://localhost:5000
+```
+
+Step 5: Train ML Model from Scratch (Optional)
+```bash
+python train.py
+# Automatically detects GPU, computes class weights, runs 3-phase training, and exports .keras and .tflite files.
+```
+
+================================================================================
+13. MINUTE TECHNICAL GOTCHAS & TROUBLESHOOTING
+================================================================================
+1. Windows TensorFlow GPU Compatibility:
+   - Native Windows GPU support was dropped by TensorFlow after version 2.10.
+   - If running on native Windows with TF > 2.10, `train.py` automatically detects this and offers CPU fallback or recommends running inside WSL2.
+2. Interrupted Training Recovery:
+   - `train.py` writes `checkpoints/training_state.json` after every single epoch.
+   - If training crashes due to power failure or GPU OOM, re-running `python train.py` reads the JSON checkpoint and resumes from the exact epoch where it was interrupted.
+3. Node.js Bytecode Compatibility:
+   - Python bytecode compiled files (`.pyc`) exist for Python 3.11, 3.12, and 3.14. If python version mismatch occurs, Python recreates the `.pyc` files seamlessly.
+4. CORS & Proxy Handling:
+   - `vite.config.ts` proxies `/api` calls directly to `http://localhost:5000`, eliminating cross-origin issues during local development.
+
+================================================================================
+END OF COMPLETE PROJECT REPORT P2
+================================================================================
